@@ -17,7 +17,9 @@ const DATASET_PATH = path.join(ROOT, 'data', 'players.json');
 test('index.html está en español y es responsive', () => {
   assert.match(HTML, /<html lang="es">/);
   assert.match(HTML, /name="viewport"/);
-  assert.match(HTML, /<title>[^<]*Sporting/i);
+  assert.match(HTML, /<title>[^<]*(Leyendas|Sporting)[^<]*<\/title>/i);
+  assert.match(HTML, /class="header-nav"/);
+  assert.match(HTML, /class="header-menu"/);
 });
 
 test('no hay dependencias externas en CSS/JS de la partida', () => {

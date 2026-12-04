@@ -9,7 +9,7 @@
       content="Juego gratuito: adivina si el siguiente futbolista del Real Sporting de Gijón tiene más o menos goles, partidos o temporadas. Datos históricos de todas las competiciones oficiales."
     />
     <meta name="theme-color" content="#e30613" />
-    <link rel="icon" href="assets/logos/rsg-logo.png" type="image/svg+xml" />
+    <link rel="icon" href="assets/logos/rsg-logo.png" type="image/png" />
     <link rel="stylesheet" href="assets/vendor/bootstrap.min.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -21,7 +21,7 @@
         <a
           class="brand"
           href="./"
-          aria-label="Sporting Higher or Lower, inicio"
+          aria-label="Leyendas de EL MOLINÓN, inicio"
         >
           <img src="assets/logos/rsg-logo.png" alt="" width="80" height="60" />
           <span class="brand-text">
@@ -45,6 +45,28 @@
             Estadísticas
           </button>
         </nav>
+        <details class="header-menu" id="header-menu">
+          <summary class="btn btn-nav btn-menu">
+            <span class="menu-icon" aria-hidden="true">☰</span>
+            <span class="visually-hidden">Abrir menú de navegación</span>
+          </summary>
+          <div class="header-menu-panel">
+            <button
+              type="button"
+              class="btn btn-nav"
+              data-open-dialog="how-dialog"
+            >
+              Cómo jugar
+            </button>
+            <button
+              type="button"
+              class="btn btn-nav"
+              data-open-dialog="stats-dialog"
+            >
+              Estadísticas
+            </button>
+          </div>
+        </details>
       </div>
     </header>
 
@@ -90,12 +112,12 @@
             class="hero-shield"
             src="assets/logos/rsg-logo.png"
             alt=""
-            width="165"
-            height="130"
+            width="160"
+            height="120"
           />
           <p class="eyebrow">Juego histórico · Real Sporting de Gijón</p>
           <h1 id="hero-title" class="hero-title">
-            Leyendas de<span class="accent"> EL MOLINÓN</span></span>
+            Leyendas de<span class="accent"> EL MOLINÓN</span>
           </h1>
           <p class="hero-lead">
             Dos futbolistas, una estadística. Adivina si el siguiente hizo

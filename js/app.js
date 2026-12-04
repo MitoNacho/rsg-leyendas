@@ -153,6 +153,11 @@ function focusElement(node) {
 function openDialog(id) {
   const dialog = document.getElementById(id);
   if (!dialog) return;
+  const headerMenu = document.getElementById('header-menu');
+  if (headerMenu?.open) {
+    headerMenu.open = false;
+    headerMenu.querySelector('summary')?.focus();
+  }
   if (id === 'stats-dialog') renderStats();
   if (typeof dialog.showModal === 'function') {
     if (!dialog.open) dialog.showModal();
@@ -235,6 +240,21 @@ function bindEvents() {
 
   for (const button of document.querySelectorAll('[data-open-dialog]')) {
     button.addEventListener('click', () => openDialog(button.dataset.openDialog));
+  }
+
+  const headerMenu = document.getElementById('header-menu');
+  if (headerMenu) {
+    document.addEventListener('click', (event) => {
+      if (headerMenu.open && !headerMenu.contains(event.target)) {
+        headerMenu.open = false;
+      }
+    });
+    headerMenu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && headerMenu.open) {
+        headerMenu.open = false;
+        headerMenu.querySelector('summary')?.focus();
+      }
+    });
   }
   for (const button of document.querySelectorAll('[data-close-dialog]')) {
     button.addEventListener('click', () => closeDialog(button.closest('dialog')));
