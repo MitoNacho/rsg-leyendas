@@ -1,0 +1,19 @@
+{
+  "name": "sporting-higher-lower",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego web estático de adivinar estadísticas históricas del Real Sporting de Gijón.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/js/engine.test.js tests/js/storage.test.js tests/js/integration.test.js",
+    "serve": "python -m http.server 8000",
+    "collect": "python scripts/collectors/bdfutbol.py",
+    "dataset": "python scripts/build_dataset.py",
+    "validate": "python scripts/validate_dataset.py",
+    "test:py": "python -m unittest discover -s tests/python -v"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

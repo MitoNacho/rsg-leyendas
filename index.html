@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sporting Higher or Lower · Goles y partidos históricos del Sporting de Gijón</title>
+  <meta name="description" content="Juego gratuito: adivina si el siguiente futbolista del Real Sporting de Gijón tiene más o menos goles, partidos o temporadas. Datos históricos de todas las competiciones oficiales.">
+  <meta name="theme-color" content="#e30613">
+  <link rel="icon" href="assets/logos/shield.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Sporting Higher or Lower, inicio">
+        <img src="assets/logos/shield.svg" alt="" width="44" height="51">
+        <span class="brand-text">
+          <span class="brand-title">Sporting <em>Higher or Lower</em></span>
+          <span class="brand-sub">Real Sporting de Gijón</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <button type="button" class="btn btn-nav" data-open-dialog="how-dialog">Cómo jugar</button>
+        <button type="button" class="btn btn-nav" data-open-dialog="stats-dialog">Estadísticas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container main" tabindex="-1">
+    <section id="loading-screen" class="screen screen--center" aria-live="polite">
+      <div class="loading-box">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Cargando la historia del Sporting…</p>
+      </div>
+    </section>
+
+    <section id="error-screen" class="screen screen--center" hidden>
+      <div class="panel panel--error" role="alert">
+        <h1 class="h3">No se pudieron cargar los datos</h1>
+        <p id="error-message">Comprueba tu conexión y recarga la página.</p>
+        <p class="small muted">Si estás abriendo el archivo directamente (<code>file://</code>), necesitas servir la carpeta por HTTP. Consulta el README.</p>
+        <button type="button" class="btn btn-primary" onclick="location.reload()">Reintentar</button>
+      </div>
+    </section>
+
+    <!-- ============================= INICIO ============================= -->
+    <section id="start-screen" class="screen" hidden aria-labelledby="hero-title">
+      <div class="hero">
+        <img class="hero-shield" src="assets/logos/shield.svg" alt="" width="104" height="121">
+        <p class="eyebrow">Juego histórico · Real Sporting de Gijón</p>
+        <h1 id="hero-title" class="hero-title">Sporting <span class="accent">Higher</span> or <span class="accent">Lower</span></h1>
+        <p class="hero-lead">Dos futbolistas, una estadística. Adivina si el siguiente hizo <strong>más</strong> o <strong>menos</strong> que el actual. Sin límite de rondas: hasta que falles.</p>
+
+        <fieldset class="metric-picker">
+          <legend id="metric-legend" class="metric-legend">Elige la estadística</legend>
+          <div class="metric-options" role="radiogroup" aria-labelledby="metric-legend">
+            <label class="metric-option">
+              <input type="radio" name="metric" value="goals" checked>
+              <span class="metric-icon" aria-hidden="true">⚽</span>
+              <span class="metric-name">Goles</span>
+              <span class="metric-desc">Todas las competiciones</span>
+            </label>
+            <label class="metric-option">
+              <input type="radio" name="metric" value="matches">
+              <span class="metric-icon" aria-hidden="true">🎽</span>
+              <span class="metric-name">Partidos</span>
+              <span class="metric-desc">Todas las competiciones</span>
+            </label>
+            <label class="metric-option">
+              <input type="radio" name="metric" value="seasons">
+              <span class="metric-icon" aria-hidden="true">📅</span>
+              <span class="metric-name">Temporadas</span>
+              <span class="metric-desc">En el primer equipo</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="hero-actions">
+          <button type="button" id="start-btn" class="btn btn-primary btn-xl">Empezar a jugar</button>
+          <button type="button" id="continue-btn" class="btn btn-outline-dark btn-xl" hidden>
+            Continuar partida <span class="continue-score" id="continue-score">0</span>
+          </button>
+        </div>
+        <p class="microcopy" id="dataset-note">Datos de todas las competiciones oficiales · Fuente: BDFutbol</p>
+      </div>
+
+      <div class="start-grid">
+        <article class="panel">
+          <h2 class="panel-title"><span aria-hidden="true">🎯</span> Cómo se juega</h2>
+          <p>Verás un jugador con su estadística. Después, otro jugador con el valor oculto. Pulsa <strong>Más alto</strong> o <strong>Más bajo</strong> y comprueba si acertaste.</p>
+          <p class="small muted">Los empates no suman ni restan. Cada par de jugadores aparece una sola vez.</p>
+        </article>
+        <article class="panel">
+          <h2 class="panel-title"><span aria-hidden="true">🏆</span> Tu mejor marca</h2>
+          <p class="mini-stats">
+            <span><strong id="mini-best">0</strong> aciertos</span>
+            <span><strong id="mini-streak">0</strong> racha</span>
+            <span><strong id="mini-games">0</strong> partidas</span>
+          </p>
+          <button type="button" class="btn btn-link-inline" data-open-dialog="stats-dialog">Ver todas las estadísticas</button>
+        </article>
+        <article class="panel">
+          <h2 class="panel-title"><span aria-hidden="true">📚</span> Datos con fuente</h2>
+          <p>Goles, partidos y temporadas oficiales con el primer equipo, sumando liga, copa y competiciones europeas.</p>
+          <p class="small muted" id="dataset-detail">Cargando procedencia…</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================= PARTIDA ============================= -->
+    <section id="game-screen" class="screen" hidden aria-labelledby="current-name">
+      <div class="hud" aria-label="Marcador de la partida">
+        <div class="hud-stat">
+          <span class="hud-label">Puntos</span>
+          <strong class="hud-value" id="hud-score">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Racha</span>
+          <strong class="hud-value" id="hud-streak">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Ronda</span>
+          <strong class="hud-value" id="hud-round">1</strong>
+        </div>
+        <div class="hud-stat hud-stat--best">
+          <span class="hud-label">Mejor racha</span>
+          <strong class="hud-value" id="hud-best">0</strong>
+        </div>
+        <button type="button" id="restart-btn" class="btn btn-ghost hud-restart">Reiniciar</button>
+      </div>
+
+      <p class="metric-chip" id="metric-chip">Goles oficiales · todas las competiciones</p>
+
+      <div class="duel">
+        <article class="player-card player-card--current" aria-labelledby="current-name">
+          <div class="player-card-top">
+            <div class="avatar" id="current-avatar" aria-hidden="true">?</div>
+            <div class="player-identity">
+              <h2 class="player-name" id="current-name">—</h2>
+              <p class="player-fullname" id="current-fullname">&nbsp;</p>
+            </div>
+          </div>
+          <p class="player-meta" id="current-meta">&nbsp;</p>
+          <div class="player-stat">
+            <span class="stat-value" id="current-value">—</span>
+            <span class="stat-label" id="current-label">goles</span>
+          </div>
+          <a class="source-link" id="current-source" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver ficha en BDFutbol <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <div class="versus" aria-hidden="true"><span>VS</span></div>
+
+        <article class="player-card player-card--next" id="next-card" aria-labelledby="next-name">
+          <div class="player-card-top">
+            <div class="avatar" id="next-avatar" aria-hidden="true">?</div>
+            <div class="player-identity">
+              <h2 class="player-name" id="next-name">—</h2>
+              <p class="player-fullname" id="next-fullname">&nbsp;</p>
+            </div>
+          </div>
+          <p class="player-meta" id="next-meta">&nbsp;</p>
+          <div class="player-stat">
+            <span class="stat-value" id="next-value">?</span>
+            <span class="stat-label" id="next-label">goles</span>
+          </div>
+          <p class="reveal-badge" id="reveal-badge" hidden></p>
+          <a class="source-link" id="next-source" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver ficha en BDFutbol <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+
+      <div class="guess-panel" id="guess-panel">
+        <p class="guess-question" id="guess-question">¿El siguiente jugador tendrá más o menos <span id="question-metric">goles</span>?</p>
+        <div class="guess-actions">
+          <button type="button" id="guess-higher" class="btn btn-guess btn-higher">
+            <span class="guess-arrow" aria-hidden="true">↑</span> Más alto
+          </button>
+          <button type="button" id="guess-lower" class="btn btn-guess btn-lower">
+            <span class="guess-arrow" aria-hidden="true">↓</span> Más bajo
+          </button>
+        </div>
+        <p class="guess-hint">Pulsa una opción o usa las teclas <kbd>↑</kbd> / <kbd>↓</kbd>.</p>
+      </div>
+
+      <div class="result-panel" id="result-panel" hidden>
+        <div class="result-banner" id="result-banner" role="status"></div>
+        <p class="result-detail" id="result-detail"></p>
+        <button type="button" id="next-btn" class="btn btn-primary btn-lg">Siguiente jugador</button>
+      </div>
+
+      <p class="visually-hidden" id="live-region" aria-live="polite"></p>
+    </section>
+
+    <!-- ============================= FIN ============================= -->
+    <section id="gameover-screen" class="screen screen--center" hidden aria-labelledby="gameover-title">
+      <div class="panel panel--gameover">
+        <p class="eyebrow">Fin de la partida</p>
+        <h2 class="gameover-title" id="gameover-title">¡Buen intento!</h2>
+        <p class="gameover-message" id="gameover-message"></p>
+        <div class="final-score" aria-label="Aciertos de la partida">
+          <span class="final-score-value" id="final-score">0</span>
+          <span class="final-score-label">aciertos</span>
+        </div>
+        <dl class="final-meta">
+          <div><dt>Mejor racha</dt><dd id="final-streak">0</dd></div>
+          <div><dt>Rondas jugadas</dt><dd id="final-rounds">0</dd></div>
+          <div><dt>Récord personal</dt><dd id="final-best">0</dd></div>
+        </dl>
+        <div class="gameover-actions">
+          <button type="button" id="play-again-btn" class="btn btn-primary btn-xl">Jugar otra vez</button>
+          <button type="button" id="home-btn" class="btn btn-outline-dark btn-xl">Volver al inicio</button>
+          <button type="button" id="share-btn" class="btn btn-link-inline">Copiar resultado</button>
+        </div>
+        <p class="share-feedback small muted" id="share-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Sporting Higher or Lower</strong> es un proyecto de aficionado, no oficial. No está afiliado al Real Sporting de Gijón ni a BDFutbol.</p>
+      <p class="small muted">Datos históricos: <a href="https://www.bdfutbol.com/es/e/e34.html" target="_blank" rel="noopener noreferrer">BDFutbol</a>. Solo se usan cifras agregadas de competiciones oficiales. <span id="footer-updated"></span></p>
+    </div>
+  </footer>
+
+  <!-- ============================= DIÁLOGOS ============================= -->
+  <dialog id="how-dialog" class="app-dialog" aria-labelledby="how-title">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h2 id="how-title">Cómo jugar</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Cerrar">×</button>
+      </header>
+      <ol class="how-list">
+        <li>Elige una estadística: <strong>goles</strong>, <strong>partidos</strong> o <strong>temporadas</strong> con el primer equipo.</li>
+        <li>Verás un futbolista y su cifra. Después aparecerá otro con la cifra oculta.</li>
+        <li>Pulsa <strong>Más alto</strong> si crees que el siguiente supera la cifra, o <strong>Más bajo</strong> si crees que no llega.</li>
+        <li>Si aciertas, sumas un punto y sigues. Si fallas, termina la partida.</li>
+        <li>Si ambas cifras son iguales, es un <strong>empate</strong>: no sumas ni pierdes, y la racha se mantiene.</li>
+      </ol>
+      <p class="small muted">Las cifras incluyen liga, copa y competiciones europeas oficiales disputadas con el Real Sporting. No se inventan ni se rellenan datos ausentes: si un dato no está verificado, ese jugador no entra en la métrica.</p>
+      <button type="button" class="btn btn-primary" data-close-dialog>Cerrar</button>
+    </div>
+  </dialog>
+
+  <dialog id="stats-dialog" class="app-dialog" aria-labelledby="stats-title">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h2 id="stats-title">Tus estadísticas</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Cerrar">×</button>
+      </header>
+      <dl class="stats-grid" id="stats-grid">
+        <div><dt>Partidas</dt><dd id="stat-games">0</dd></div>
+        <div><dt>Mejor marca</dt><dd id="stat-best">0</dd></div>
+        <div><dt>Mejor racha</dt><dd id="stat-streak">0</dd></div>
+        <div><dt>Aciertos totales</dt><dd id="stat-correct">0</dd></div>
+        <div><dt>Empates</dt><dd id="stat-ties">0</dd></div>
+      </dl>
+      <p class="small muted">Las estadísticas se guardan solo en este navegador (LocalStorage).</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline-danger" id="reset-stats-btn">Borrar estadísticas</button>
+        <button type="button" class="btn btn-primary" data-close-dialog>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-banner">Este juego necesita JavaScript para funcionar.</div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

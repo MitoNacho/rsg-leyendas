@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T15:10:51Z",
+  "source": "BDFutbol",
+  "squadSeasons": 106,
+  "uniquePlayersDetected": 939,
+  "extractedRecords": 939,
+  "included": 877,
+  "verified": 877,
+  "partial": 0,
+  "excludedNoData": 0,
+  "excludedNoMatches": 62,
+  "partialPlayers": [],
+  "excludedNoDataPlayers": [],
+  "excludedNoMatchesPlayers": [
+    {
+      "id": "3074",
+      "rawName": "Ballesteros José Luis Ballesteros Arienza",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "3086",
+      "rawName": "Ferrer Jorge Omar Ferrer",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "4598",
+      "rawName": "Novo José Antonio Novo Guardado",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "6171",
+      "rawName": "Sergio Prendes Sergio Fernández Prendes",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "7107",
+      "rawName": "Roca Vicente Javier Roca Forés",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "8382",
+      "rawName": "Luquin José Lucrecio Luquin Sagasti",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "8803",
+      "rawName": "Esperante Guillermo Valentín Esperante Iglesias",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "8856",
+      "rawName": "Prieto Manuel Arturo Prieto Pérez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "8871",
+      "rawName": "Del Riego Rafael Juan del Riego Villaverde",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "9124",
+      "rawName": "Lito Manuel Montilla Díaz",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "9205",
+      "rawName": "Passaggio Darío Rodolfo Passaggio",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "9481",
+      "rawName": "Parcet Juan Parcet Poblet",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "10682",
+      "rawName": "Domínguez Jorge Domínguez Rodríguez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "11357",
+      "rawName": "Ardura Gonzalo Ardura González",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "11553",
+      "rawName": "Sión II José María Sión Mortera",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "12081",
+      "rawName": "Lacrampe Óscar Alberto Lacrampe Bonilla",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "12263",
+      "rawName": "Bernal Andrés Bernal Arranz",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "13207",
+      "rawName": "Colás Nicolás Argüelles Aller",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "16160",
+      "rawName": "Chalo Gonzalo González de Córdoba González",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "16641",
+      "rawName": "Morado José Morado Bernardo",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "21003",
+      "rawName": "Víctor Ruiz Víctor José Ruiz Ramos",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "21080",
+      "rawName": "Aizpiri Ismael Aizpiri Lérida",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "21259",
+      "rawName": "Javi Benítez Ángel Javier Velasco Benítez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "22718",
+      "rawName": "Borja Montes Borja Montes Jaular",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "23597",
+      "rawName": "Castro Óscar Castro Dorta",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "25748",
+      "rawName": "Bloch Florentin Lucien Jean Bloch",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "26831",
+      "rawName": "David Fernández David Fernández Fernández",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "27647",
+      "rawName": "Tomás Fuentes Tomás Valentín Fuentes Alonso",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "28403",
+      "rawName": "Lucas Suárez Lucas Suárez Estrada",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "28584",
+      "rawName": "Elicio Elicio Morales Baute",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "28973",
+      "rawName": "Díez Pablo Díez Coro",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "40544",
+      "rawName": "Somolinos Fernando Somolinos Bravo",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "43019",
+      "rawName": "Boza Diego Boza Fernández",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "48807",
+      "rawName": "Henriksson Elmo Henriksson",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "100249",
+      "rawName": "Alain Alain Álvarez Menéndez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "100270",
+      "rawName": "Sergio Sánchez Sergio Sánchez Izquierdo",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "100297",
+      "rawName": "Guille Guillermo Pérez Moreno",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "101876",
+      "rawName": "Qasmi Yacine Qasmi",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "101879",
+      "rawName": "Guille Donoso Guillermo Donoso Alonso",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "103133",
+      "rawName": "Pernas Marco Antonio Pernas Méndez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "104057",
+      "rawName": "Dani Paul Daniel Paul Dalton Casais",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "104062",
+      "rawName": "Mario Fernández Mario Fernández Rodríguez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "104093",
+      "rawName": "Juan Carlos Juan Carlos Pérez Fernández",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "104287",
+      "rawName": "Rojo Paulino Rojo Martínez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "107808",
+      "rawName": "Donate Hugo Donate González",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "110143",
+      "rawName": "Damián Damián Cáceres Rodríguez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "111332",
+      "rawName": "Mancha Joshua Dalai Mancha García",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "200165",
+      "rawName": "Salva Salvador Álvarez Gutiérrez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "201101",
+      "rawName": "Alberto Alberto González Marín",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "201105",
+      "rawName": "Dennis Dennis Díaz Fernández",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "201346",
+      "rawName": "David Durán David Durán Hernanz",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "204295",
+      "rawName": "Acerete Cristian Acerete Pañeda",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "210220",
+      "rawName": "Gerard Moreno Gerard Moreno García",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "210796",
+      "rawName": "Iglesias Guillermo Iglesias Marín",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "301444",
+      "rawName": "Ricardo Ricardo Pérez Baldó",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "301495",
+      "rawName": "Alejandro Alejandro Méndez Fernández",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "303279",
+      "rawName": "Rogelio Rogelio Rionda García",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "304046",
+      "rawName": "Izquierdo Javier Izquierdo Cuervo",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "403682",
+      "rawName": "Jordá Pedro José Jordá Carreres",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "712735",
+      "rawName": "Quintana Aarón Quintana Francisco",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "1000583",
+      "rawName": "Alfredo Alfredo Álvarez Fernández",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    },
+    {
+      "id": "1096068",
+      "rawName": "Mario Mario Ordóñez Álvarez",
+      "matches": 0,
+      "goals": 0,
+      "reason": "sin partidos oficiales registrados con el primer equipo"
+    }
+  ],
+  "missingGoals": [],
+  "missingSeasons": [],
+  "totalGoals": 5351,
+  "totalMatches": 47301
+}
