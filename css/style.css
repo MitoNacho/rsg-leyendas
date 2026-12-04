@@ -133,8 +133,9 @@ kbd { box-shadow: 0 1px 0 var(--line); }
 .brand img { width: 80px; height: auto; filter: drop-shadow(0 2px 3px rgba(20, 23, 31, .18)); flex: none; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
-.brand-title { font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; white-space: nowrap; }
+.brand-title { font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; white-space: normal; }
 .brand-title em { font-style: normal; color: var(--sporting-red); }
+.brand-line { white-space: nowrap; }
 .brand-sub { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 
 .header-nav { display: flex; gap: .15rem; flex: none; }
@@ -834,6 +835,8 @@ kbd { box-shadow: 0 1px 0 var(--line); }
   .header-menu { display: block; }
   .header-inner { gap: .5rem; padding-top: .5rem; padding-bottom: .5rem; }
   .brand-title { font-size: .9rem; }
+  /* Cabecera compacta: «Leyendas de» / «EL MOLINÓN» */
+  .brand-title .brand-line { display: block; }
 }
 
 @media (max-width: 420px) {
@@ -846,7 +849,6 @@ kbd { box-shadow: 0 1px 0 var(--line); }
 @media (max-width: 340px) {
   .header-inner { gap: .35rem; }
   .brand { gap: .45rem; }
-  .brand-title { font-size: clamp(.7rem, 3.9vw, .84rem); }
   .header-menu summary { min-width: 40px; }
 }
 
