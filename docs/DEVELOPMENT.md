@@ -64,6 +64,17 @@ El objetivo es que los tests no dependan de la red.
 - `verified` implica goles y temporadas presentes.
 - Anclajes: Quini (521 partidos, 272 goles, 15 temporadas).
 
+### Prueba de humo en navegador
+
+Los tests anteriores no necesitan navegador. Para comprobar la integración real:
+
+1. Sirve la carpeta con `python -m http.server 8000`.
+2. Abre `http://localhost:8000` con la consola de DevTools vacía.
+3. Comprueba: inicio con 877 futbolistas, partida nueva, valor del siguiente oculto (`?`), revelación al pulsar, flechas `↑`/`↓`, botón siguiente, recarga y **Continuar partida**, diálogo de estadísticas, final de partida y **Jugar otra vez**.
+4. En DevTools, activa el modo móvil (375 × 812) y verifica que no hay scroll horizontal y que las tarjetas y botones ocupan el ancho disponible.
+
+La entrega se verificó con Chrome headless mediante el protocolo DevTools: flujo completo, persistencia tras recarga, final de partida, estadísticas y viewport móvil, sin errores de consola.
+
 ## Pipeline de datos
 
 1. **Recolectar** (`scripts/collectors/bdfutbol.py`)
@@ -103,7 +114,7 @@ Si cambian los selectores, actualiza los tests de `tests/python/test_data_pipeli
 
 - JavaScript: módulos ES, sin dependencias de runtime, funciones pequeñas y nombres en inglés para la API del motor; textos de interfaz en español.
 - Python: tipos en las firmas públicas, `pathlib`, `json` con `ensure_ascii=False`, escritura atómica mediante archivo temporal.
-- CSS: variables en `:root`, mobile-first en la práctica, sin `!important` salvo para `hidden`.
+- CSS: variables en `:root`, mobile-first en la práctica, sin `!important` salvo en utilidades de accesibilidad y ocultación.
 - Accesibilidad: todo control nuevo debe ser alcanzable con teclado y tener nombre accesible.
 
 ## Problemas frecuentes

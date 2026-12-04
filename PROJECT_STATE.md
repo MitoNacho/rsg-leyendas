@@ -24,7 +24,7 @@
 | `node --test tests/js/engine.test.js tests/js/storage.test.js tests/js/integration.test.js` | **30 pasan, 0 fallan** |
 | `python -m unittest discover -s tests/python -v` | **10 pasan, 0 fallan** |
 | `python scripts/validate_dataset.py` | **Válido: 877 jugadores** (877 con goles, 877 con partidos) |
-| Chrome headless + CDP (`http://127.0.0.1:8765/`) | Inicio, jugada, revelación, teclado, diálogo y persistencia correctos; sin errores de consola |
+| Chrome headless + CDP (`http://127.0.0.1:8765/`) | Inicio, jugada, revelación, teclado, persistencia, final, estadísticas y viewport móvil (375 px) correctos; sin errores de consola |
 
 ## Cobertura del dataset
 

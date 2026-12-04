@@ -1,6 +1,6 @@
 # Cobertura de datos
 
-Generado automáticamente por `scripts/build_dataset.py` el 2026-12-04T15:10:51Z.
+Generado automáticamente por `scripts/build_dataset.py` el 2026-12-04T15:12:31Z.
 
 ## Resumen
 

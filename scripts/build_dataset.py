@@ -40,6 +40,14 @@ def load_json(path: Path, default: Any) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def write_text(path: Path, text: str) -> None:
+    """Escribe mediante archivo temporal para no dejar JSON a medias."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
 def clean_text(value: Any) -> str:
     if value is None:
         return ""
@@ -331,8 +339,7 @@ def main() -> int:
         return 1
 
     payload = build_payload(players, stats, generated_at)
-    PLAYERS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    PLAYERS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_text(PLAYERS_PATH, json.dumps(payload, ensure_ascii=False, indent=2))
 
     coverage = {
         "schemaVersion": 1,
@@ -340,10 +347,8 @@ def main() -> int:
         "source": SOURCE_NAME,
         **stats,
     }
-    COVERAGE_JSON_PATH.write_text(json.dumps(coverage, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    COVERAGE_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
-    COVERAGE_MD_PATH.write_text(coverage_markdown(stats, generated_at), encoding="utf-8")
+    write_text(COVERAGE_JSON_PATH, json.dumps(coverage, ensure_ascii=False, indent=2))
+    write_text(COVERAGE_MD_PATH, coverage_markdown(stats, generated_at))
 
     print(f"Jugadores incluidos: {stats['included']}")
     print(f"  verificados: {stats['verified']} · parciales: {stats['partial']}")

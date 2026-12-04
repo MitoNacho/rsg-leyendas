@@ -49,7 +49,7 @@ Primera versión completa y jugable.
 
 - `tests/js/integration.test.js`: comprobación de idioma, viewport, assets locales, ausencia de CDN, ids del DOM, esquema del dataset, anclaje de Quini y 300 rondas por métrica.
 - `tests/python/test_data_pipeline.py`: normalización, parsers, descarte del filial, filtrado, `null` en vez de cero y orden del dataset.
-- Prueba real en Chrome headless mediante CDP: inicio, partida, revelación, teclado, diálogo de estadísticas y persistencia tras recarga.
+- Prueba real en Chrome headless mediante CDP: inicio, partida, revelación, teclado, diálogo de estadísticas, persistencia tras recarga, final de partida y viewport móvil de 375 px sin desbordamiento horizontal.
 - Resultado: **30 tests JS**, **10 tests Python**, dataset válido y sin errores de consola.
 
 ### Añadido — Fase 6: despliegue

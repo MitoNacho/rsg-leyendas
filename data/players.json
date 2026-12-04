@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T15:10:51Z",
+  "generatedAt": "2026-12-04T15:12:31Z",
   "scope": {
     "club": "Real Sporting de Gijón",
     "unit": "Totales oficiales por jugador con el primer equipo",
@@ -17,7 +17,7 @@
     "url": "https://www.bdfutbol.com/es/e/e34.html",
     "playerUrlTemplate": "https://www.bdfutbol.com/es/j/j{id}.html?p=stats",
     "method": "Página de estadísticas de cada jugador (?p=stats), tabla 'por club' y columna del primer equipo (escudo 34.png). Se descartan los datos del filial (102.png).",
-    "retrievedAt": "2026-12-04T15:10:51Z",
+    "retrievedAt": "2026-12-04T15:12:31Z",
     "note": "Datos factuales agregados con fines informativos y educativos. BDFutbol no patrocina ni avala este proyecto. Las cifras pueden diferir de otras fuentes por criterios de contabilización de competiciones."
   },
   "totals": {
