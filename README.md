@@ -1,116 +1,98 @@
-# Sporting Higher or Lower
+# Leyendas de EL MOLINÓN ⚽
 
-Juego web estático para adivinar estadísticas históricas del **Real Sporting de Gijón**. Se muestra un futbolista con una cifra oficial (goles, partidos o temporadas) y hay que decidir si el siguiente tuvo **más** o **menos**.
+Un pequeño juego hecho por un sportinguista y dedicado al Real Sporting de Gijón.
 
-- Sin frameworks de frontend, sin backend y sin base de datos.
-- HTML5 + CSS3 + JavaScript vanilla + Bootstrap 5 vendorizado.
-- Funciona como sitio estático (GitHub Pages, Netlify, cualquier servidor de archivos).
-- Datos reales extraídos de **BDFutbol**, con verificación y cobertura documentadas.
-- No se inventan ni se rellenan datos: los valores desconocidos son `null`.
+La idea es sencilla: aparecen dos jugadores que han vestido la camiseta rojiblanca y tienes que decidir quién tiene mejores números en el Sporting. Puede tocarte comparar goles, partidos disputados o temporadas en el primer equipo.
 
-## Demo local
-
-El juego carga `data/players.json` con `fetch`, así que **no abras `index.html` con `file://`**. Sirve la carpeta por HTTP:
-
-```bash
-# Python
-python -m http.server 8000
-
-# o Node
-npx serve .
-```
-
-Abre <http://localhost:8000>.
+Parece fácil, ¿verdad? Vamos a comprobar cuánto sabes de la historia del Sporting.
 
 ## Cómo se juega
 
-1. Elige la estadística: goles, partidos o temporadas con el primer equipo.
-2. Verás un jugador y su cifra. El siguiente jugador aparece con el valor oculto.
-3. Pulsa **Más alto** o **Más bajo** (o usa `↑` / `↓`).
-4. Acierto: +1 punto y la racha sube. Fallo: fin de la partida.
-5. Empate: no suma ni resta, la racha se mantiene y se avanza de ronda.
-6. Ningún par de jugadores se repite mientras queden combinaciones disponibles. El modo es infinito.
+1. Elige qué quieres comparar: goles, partidos o temporadas.
+2. Aparecerá un futbolista con su estadística y otro con la cifra oculta.
+3. Decide si el siguiente jugador tiene una cifra mayor o menor.
+4. Si aciertas, sumas un punto y continúa el reto.
+5. Si fallas, termina la partida.
+6. Si ambos tienen la misma cifra, no pierdes la racha y pasas a la siguiente ronda.
 
-El progreso y las estadísticas se guardan en `LocalStorage`. Si cierras la pestaña, puedes continuar la partida desde el inicio.
+El objetivo es conseguir la mayor racha de aciertos posible.
 
-## Funcionalidades
+Las parejas de jugadores no se repiten mientras queden combinaciones disponibles.
 
-- Tres métricas jugables y modo clásico infinito.
-- Empates tratados como *push* (sin penalización).
-- Prohibición de pares repetidos y reinicio seguro si se agotan.
-- Persistencia versionada y tolerante a datos corruptos o almacenamiento bloqueado.
-- Interfaz responsive, con foco visible, navegación por teclado, `aria-live`, diálogos nativos y soporte de `prefers-reduced-motion`.
-- Pantalla de estadísticas, récord personal, racha y resultado compartible.
-- Carga offline de Bootstrap y de todos los assets: ninguna CDN durante la partida.
-- Pipeline reproducible de recolección, normalización, validación y cobertura.
+## Sobre los datos
 
-## Datos
+Uno de los objetivos del proyecto es reunir estadísticas de futbolistas que han pasado por el primer equipo del Sporting, desde la actualidad hasta las temporadas históricas más antiguas de las que disponemos de información.
 
-Fuente primaria: [BDFutbol · Real Sporting de Gijón](https://www.bdfutbol.com/es/e/e34.html). Para cada jugador se usa la tabla **por club** de su página de estadísticas (`?p=stats`) y se toma la columna del primer equipo (escudo `34.png`, nunca la del filial `102.png`).
+Para construir la base de datos se utiliza BDFutbol como fuente principal. Los datos se procesan y se guardan en un archivo JSON que utiliza directamente la aplicación.
 
-- Ámbito: partidos y goles oficiales con el primer equipo en **todas las competiciones** incluidas por BDFutbol (liga, copa y competiciones europeas).
-- Campo `seasons`: temporadas en el primer equipo según la misma tabla.
-- `verification`: `verified` (partidos, goles y temporadas) o `partial` (falta alguna métrica).
-- Los jugadores sin partidos oficiales no entran en el juego.
-- Los valores ausentes se guardan como `null`; **nunca como cero**.
+Se tienen en cuenta los partidos y goles oficiales con el primer equipo, incluyendo las competiciones contempladas por la fuente.
 
-Más detalle: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) y [`docs/COVERAGE.md`](docs/COVERAGE.md).
+Los datos desconocidos se mantienen como tales: no se rellenan con ceros ni se inventan estadísticas para completar registros.
 
-> Proyecto de aficionado, no oficial. No está afiliado al Real Sporting de Gijón ni a BDFutbol. Las cifras agregadas pueden diferir de otras fuentes según el criterio de contabilización de competiciones.
+Si quieres conocer mejor cómo se han obtenido los datos, puedes consultar la documentación de [`DATA_SOURCES.md`](docs/DATA_SOURCES.md) y [`COVERAGE.md`](docs/COVERAGE.md).
 
-## Estructura
+## Características
 
-```text
-.
-├── index.html                 # aplicación (una sola página)
-├── css/style.css              # estilos propios
-├── js/
-│   ├── engine.js              # motor puro del juego (testeable en Node)
-│   ├── storage.js             # persistencia en LocalStorage
-│   └── app.js                 # interfaz y conexión motor ↔ DOM
-├── assets/
-│   ├── vendor/                # Bootstrap 5 local
-│   └── logos/shield.svg       # escudo original del proyecto
-├── data/
-│   ├── players.json           # dataset público que consume la web
-│   ├── coverage.json          # informe de cobertura
-│   └── raw/                   # caché de recolección (ignorada por Git)
-├── scripts/
-│   ├── collectors/bdfutbol.py # colector con caché, throttle y reintentos
-│   ├── build_dataset.py       # normalización y generación del JSON
-│   └── validate_dataset.py    # validación del dataset
-├── tests/
-│   ├── js/                    # Node test runner
-│   └── python/                # unittest
-├── docs/                      # arquitectura, fuentes, desarrollo, despliegue
-├── .nojekyll                  # GitHub Pages
-└── PROJECT_STATE.md           # estado real del proyecto
-```
+- Tres estadísticas para poner a prueba tus conocimientos.
+- Partidas infinitas con dificultad basada en tus propias rachas.
+- Récord personal guardado en el navegador.
+- Estadísticas de tus partidas.
+- Interfaz adaptada a móviles y ordenadores.
+- Navegación mediante teclado.
+- Sin necesidad de registrarse.
+- Sin servidores ni bases de datos externas.
+- Los datos se cargan localmente desde un archivo JSON.
 
-## Desarrollo
+## Tecnologías
 
-Requisitos: Python 3.11+ y Node 20+.
+El proyecto está desarrollado con:
+
+- HTML5 y CSS3.
+- JavaScript Vanilla.
+- Bootstrap 5.
+- Python para la recopilación y preparación de estadísticas.
+- JSON para almacenar los datos de los jugadores.
+- LocalStorage para guardar el progreso.
+
+No utiliza frameworks frontend ni necesita un backend para funcionar.
+
+## Probarlo en local
+
+Necesitas Python 3.11 o superior y Node.js 20 o superior.
+
+Clona el repositorio y ejecuta:
 
 ```bash
 python -m pip install -r requirements.txt
+python -m http.server 8000
 ```
 
-### Tests
+Abre en el navegador:
+
+http://localhost:8000
+
+También puedes utilizar `npx serve .` si prefieres servirlo con Node.
+
+## Ejecutar los tests
+
+Para comprobar el funcionamiento del proyecto:
 
 ```bash
-# Motor, persistencia e integración (incluye el dataset real)
+# Tests de JavaScript
 npm test
 
-# Parsers y pipeline de datos
+# Tests de Python
 python -m unittest discover -s tests/python -v
 
-# Validación del dataset
+# Validación de las estadísticas
 python scripts/validate_dataset.py
 ```
 
-### Regenerar los datos
+## Actualizar los datos
 
-El colector hace peticiones moderadas a BDFutbol, cachea las plantillas y reanuda donde lo dejó:
+La recopilación y preparación de estadísticas se realiza mediante scripts independientes de la aplicación.
+
+Para reconstruir el conjunto de datos:
 
 ```bash
 python scripts/collectors/bdfutbol.py --delay 0.6
@@ -118,17 +100,22 @@ python scripts/build_dataset.py
 python scripts/validate_dataset.py
 ```
 
-`data/raw/` no se versiona (HTML pesado y no redistribuible). El resultado público y versionado es `data/players.json`.
+El resultado se guarda en `data/players.json`, que es el archivo utilizado por el juego.
 
-## Despliegue en GitHub Pages
+## Publicación
 
-1. Sube el contenido de esta carpeta a un repositorio.
-2. En **Settings → Pages**, elige la rama principal y la carpeta raíz (`/`).
-3. No hay paso de build: se sirve `index.html` directamente. `.nojekyll` evita que Jekyll ignore archivos.
-4. Todas las rutas son relativas; funciona en la raíz del dominio o en `usuario.github.io/repositorio/`.
+La aplicación está preparada para funcionar como una web estática y puede alojarse gratuitamente en GitHub Pages.
 
-Instrucciones completas en [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+No necesita ningún proceso de compilación ni configuración de servidor. Basta con publicar los archivos del repositorio.
 
-## Licencia
+## Un último apunte
 
-Código bajo licencia MIT (ver `LICENSE`). Los datos pertenecen a sus fuentes; este proyecto solo publica agregados factuales con fines informativos y educativos.
+Este es un proyecto personal, hecho como homenaje al Sporting y a todos los jugadores que han formado parte de su historia.
+
+No es una aplicación oficial ni está afiliada al Real Sporting de Gijón.
+
+**¡Puxa Sporting!** 🔴⚪
+
+---
+
+Código bajo licencia MIT. Los datos estadísticos y otros recursos mantienen las condiciones de sus respectivas fuentes.
